@@ -1,0 +1,20 @@
+{
+  "name": "mac-setup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pick Mac apps from a checklist and install them with one command",
+  "type": "module",
+  "bin": "dist/cli.js",
+  "files": [
+    "catalog.json",
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build src/cli.ts --target=node --minify-syntax --banner '#!/usr/bin/env node' --outfile dist/cli.js && chmod +x dist/cli.js",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.9.0",
+    "picocolors": "^1.1.1"
+  }
+}

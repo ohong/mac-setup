@@ -1,0 +1,55 @@
+{
+  "categories": ["Essentials", "AI and agents", "Browsers", "Development", "Notes and tasks", "Communication", "Media and design", "Utilities"],
+  "apps": [
+    {"id": "1password", "name": "1Password", "desc": "Password manager and SSH agent", "category": "Essentials", "cask": "1password", "app": "1Password", "minimal": true},
+    {"id": "1password-cli", "name": "1Password CLI", "desc": "op command for scripts and agents", "category": "Essentials", "cask": "1password-cli", "minimal": true},
+    {"id": "tailscale-app", "name": "Tailscale", "desc": "Private network between your devices", "category": "Essentials", "cask": "tailscale-app", "app": "Tailscale", "minimal": true},
+    {"id": "raycast", "name": "Raycast", "desc": "Launcher, clipboard and window manager", "category": "Essentials", "cask": "raycast", "app": "Raycast", "minimal": true},
+    {"id": "hammerspoon", "name": "Hammerspoon", "desc": "Lua scripting for macOS automation", "category": "Essentials", "cask": "hammerspoon", "app": "Hammerspoon", "minimal": true},
+
+    {"id": "claude", "name": "Claude", "desc": "Anthropic's desktop app", "category": "AI and agents", "cask": "claude", "app": "Claude", "minimal": true},
+    {"id": "chatgpt", "name": "ChatGPT", "desc": "OpenAI's desktop app", "category": "AI and agents", "cask": "chatgpt", "app": "ChatGPT", "minimal": true},
+    {"id": "t3-code", "name": "T3 Code", "desc": "GUI for running coding agents", "category": "AI and agents", "cask": "t3-code", "app": "T3 Code (Beta)", "minimal": true},
+    {"id": "devin-desktop", "name": "Devin", "desc": "Cognition's agentic IDE", "category": "AI and agents", "cask": "devin-desktop", "app": "Devin", "minimal": true},
+    {"id": "antigravity", "name": "Antigravity", "desc": "Google's agent-first IDE", "category": "AI and agents", "cask": "antigravity", "app": "Antigravity", "minimal": true},
+    {"id": "codexbar", "name": "CodexBar", "desc": "Menu bar meter for agent usage limits", "category": "AI and agents", "cask": "codexbar", "app": "CodexBar", "minimal": true},
+    {"id": "google-gemini", "name": "Gemini", "desc": "Google's Gemini desktop app", "category": "AI and agents", "cask": "google-gemini", "app": "Gemini"},
+    {"id": "grok-build", "name": "Grok Build", "desc": "xAI's coding agent for the terminal", "category": "AI and agents", "cask": "grok-build"},
+    {"id": "ollama-app", "name": "Ollama", "desc": "Run open models locally", "category": "AI and agents", "cask": "ollama-app", "app": "Ollama"},
+
+    {"id": "aside", "name": "Aside", "desc": "Browser that agents drive", "category": "Browsers", "cask": "aside", "app": "Aside", "minimal": true},
+    {"id": "ardia", "name": "Ardia", "desc": "AI-native browser", "category": "Browsers", "cask": "ardia", "app": "Ardia", "minimal": true},
+    {"id": "thebrowsercompany-dia", "name": "Dia", "desc": "AI browser from the makers of Arc", "category": "Browsers", "cask": "thebrowsercompany-dia", "app": "Dia"},
+
+    {"id": "zed", "name": "Zed", "desc": "Fast code editor", "category": "Development", "cask": "zed", "app": "Zed", "minimal": true},
+    {"id": "orbstack", "name": "OrbStack", "desc": "Docker containers and Linux VMs", "category": "Development", "cask": "orbstack", "app": "OrbStack"},
+    {"id": "mas-xcode", "name": "Xcode", "desc": "Apple's IDE and SDKs", "category": "Development", "mas": 497799835, "app": "Xcode"},
+    {"id": "mas-testflight", "name": "TestFlight", "desc": "Install beta builds of apps", "category": "Development", "mas": 899247664, "app": "TestFlight"},
+
+    {"id": "notion", "name": "Notion", "desc": "Docs, wikis and databases", "category": "Notes and tasks", "cask": "notion", "app": "Notion"},
+    {"id": "notion-calendar", "name": "Notion Calendar", "desc": "Calendar linked to Notion", "category": "Notes and tasks", "cask": "notion-calendar", "app": "Notion Calendar"},
+    {"id": "mas-bear", "name": "Bear", "desc": "Markdown notes", "category": "Notes and tasks", "mas": 1091189122, "app": "Bear"},
+    {"id": "mas-things", "name": "Things", "desc": "Tasks and projects", "category": "Notes and tasks", "mas": 904280696, "app": "Things3"},
+    {"id": "raindropio", "name": "Raindrop.io", "desc": "Bookmark manager", "category": "Notes and tasks", "cask": "raindropio", "app": "Raindrop.io"},
+    {"id": "mas-kindle", "name": "Kindle", "desc": "Read Kindle books", "category": "Notes and tasks", "mas": 302584613, "app": "Amazon Kindle"},
+
+    {"id": "whatsapp", "name": "WhatsApp", "desc": "Messaging", "category": "Communication", "cask": "whatsapp", "app": "WhatsApp"},
+    {"id": "telegram", "name": "Telegram", "desc": "Messaging", "category": "Communication", "cask": "telegram", "app": "Telegram"},
+    {"id": "mas-line", "name": "LINE", "desc": "Messaging", "category": "Communication", "mas": 539883307, "app": "LINE"},
+    {"id": "discord", "name": "Discord", "desc": "Community chat and voice", "category": "Communication", "cask": "discord", "app": "Discord"},
+    {"id": "zoom", "name": "Zoom", "desc": "Video calls", "category": "Communication", "cask": "zoom", "app": "zoom.us"},
+
+    {"id": "blender", "name": "Blender", "desc": "3D modelling and rendering", "category": "Media and design", "cask": "blender", "app": "Blender", "minimal": true},
+    {"id": "cleanshot", "name": "CleanShot X", "desc": "Screenshots and screen recording", "category": "Media and design", "cask": "cleanshot", "app": "CleanShot X", "minimal": true},
+    {"id": "screen-studio", "name": "Screen Studio", "desc": "Polished screen recordings for demos", "category": "Media and design", "cask": "screen-studio", "app": "Screen Studio"},
+    {"id": "paper-design", "name": "Paper", "desc": "Design canvas that agents can edit", "category": "Media and design", "cask": "paper-design", "app": "Paper"},
+    {"id": "iina", "name": "IINA", "desc": "Video player", "category": "Media and design", "cask": "iina", "app": "IINA"},
+
+    {"id": "blip", "name": "Blip", "desc": "Send files between devices", "category": "Utilities", "cask": "blip", "app": "Blip", "minimal": true},
+    {"id": "stats", "name": "Stats", "desc": "CPU, memory and network in the menu bar", "category": "Utilities", "cask": "stats", "app": "Stats", "minimal": true},
+    {"id": "daisydisk", "name": "DaisyDisk", "desc": "See what fills the disk", "category": "Utilities", "cask": "daisydisk", "app": "DaisyDisk", "minimal": true},
+    {"id": "appcleaner", "name": "AppCleaner", "desc": "Remove apps and their leftovers", "category": "Utilities", "cask": "appcleaner", "app": "AppCleaner", "minimal": true},
+    {"id": "mole-app", "name": "Mole", "desc": "Disk cleanup and app uninstaller", "category": "Utilities", "cask": "mole-app", "app": "Mole", "minimal": true},
+    {"id": "google-drive", "name": "Google Drive", "desc": "Drive files in Finder", "category": "Utilities", "cask": "google-drive", "app": "Google Drive", "minimal": true}
+  ]
+}

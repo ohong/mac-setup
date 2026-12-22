@@ -1,5 +1,5 @@
-// Pick Mac apps from catalog.json and install them with Homebrew.
-// Built to dist/cli.js, which `npx ohong/mac-setup` runs.
+// `npx ohong/mac-setup` picks apps from catalog.json and installs them with
+// Homebrew. `npx ohong/mac-setup config` runs config.sh. Built to dist/cli.js.
 import * as p from "@clack/prompts";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -14,13 +14,70 @@ import { cancelled, pickApps } from "./picker.ts";
 const BREW = "/opt/homebrew/bin/brew";
 const HOMEBREW_INSTALL = "https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh";
 
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+/** The dotfiles repo `config` offers to link. Forks: point this at yours. */
+const DOTFILES = "ohong/dotfiles";
+
+const HELP = `Set up a new Mac.
+
+Usage:
+  npx ohong/mac-setup          pick apps and install them
+  npx ohong/mac-setup config   bring over macOS settings, command-line tools and dotfiles
+
+Options:
+  --full       set up an everyday Mac, without asking what the Mac is for
+  --minimal    set up an agent box
+  -y, --yes    ask nothing (needs --full or --minimal)
+  --dry-run    show what would happen, and change nothing`;
+
 function bail(message: string): never {
   p.cancel(message);
   process.exit(130);
 }
 
+async function askWhatFor(everyday: string, agent: string): Promise<boolean> {
+  const choice = await p.select({
+    message: "What is this Mac for?",
+    options: [
+      { value: false, label: "Everyday Mac", hint: everyday },
+      { value: true, label: "Agent box", hint: agent },
+    ],
+  });
+  if (p.isCancel(choice)) bail("Nothing changed.");
+  return choice;
+}
+
+/** `config`: ask the questions, then hand over to config.sh. */
+async function config(minimal: boolean | undefined, yes: boolean, dryRun: boolean) {
+  p.intro(pc.bgCyan(pc.black(" mac-setup config ")));
+  p.log.info("Brings over macOS settings, command-line tools and dotfiles. Installs Nix if it's missing.");
+  minimal ??= await askWhatFor("settings and all command-line tools", "fewer tools, SSH on, never sleeps");
+
+  const current = spawnSync("scutil", ["--get", "LocalHostName"], { encoding: "utf8" }).stdout?.trim() || "mac";
+  let name = current;
+  let withDotfiles = true;
+  if (!yes) {
+    const answer = await p.text({
+      message: "What should this Mac be called on your network?",
+      initialValue: current,
+      validate: (value) => (/^[A-Za-z0-9-]+$/.test(value ?? "") ? undefined : "Use letters, numbers and dashes."),
+    });
+    if (p.isCancel(answer)) bail("Nothing changed.");
+    name = answer;
+    const link = await p.confirm({ message: `Link dotfiles from ${DOTFILES}? It's private, so you'll sign in to GitHub.` });
+    if (p.isCancel(link)) bail("Nothing changed.");
+    withDotfiles = link;
+  }
+
+  const args = [minimal ? "agent" : "everyday", name, withDotfiles ? DOTFILES : ""];
+  if (dryRun) return p.outro(`Dry run: nothing changed. This would set up "${name}" as ${minimal ? "an agent box" : "an everyday Mac"}, ${withDotfiles ? "with" : "without"} dotfiles.`);
+  p.outro("Starting. You'll be asked for your password.");
+  process.exitCode = spawnSync("/bin/bash", [join(ROOT, "config.sh"), ...args], { stdio: "inherit" }).status ?? 1;
+}
+
 async function main() {
-  const { values: flags } = parseArgs({
+  const { values: flags, positionals } = parseArgs({
+    allowPositionals: true,
     options: {
       minimal: { type: "boolean", default: false },
       full: { type: "boolean", default: false },
@@ -30,32 +87,29 @@ async function main() {
     },
   });
   if (flags.help) {
-    console.log("Pick Mac apps and install them with Homebrew.\n\nUsage: npx ohong/mac-setup [options]\n\n  --minimal   essentials and agent tools\n  --full      everything\n  -y, --yes   install without asking (needs --minimal or --full)\n  --dry-run   show what would be installed");
+    console.log(HELP);
     return;
   }
+  const command = positionals[0] ?? "apps";
+  if (positionals.length > 1 || !["apps", "config"].includes(command)) throw new Error(`Unknown command: ${positionals.join(" ")}. Try --help.`);
   const dryRun = flags["dry-run"];
   if (!dryRun && (process.platform !== "darwin" || process.arch !== "arm64")) {
-    throw new Error("This installs apps on Apple silicon Macs only.");
+    throw new Error("mac-setup works on Apple silicon Macs only.");
   }
   let minimal: boolean | undefined = flags.full ? false : flags.minimal ? true : undefined;
   if (flags.yes ? minimal === undefined : !isTTY || !process.stdin.isTTY) {
     throw new Error("Without a terminal to ask in, pass --yes with --minimal or --full.");
   }
 
-  const catalog = loadCatalog(join(dirname(fileURLToPath(import.meta.url)), ".."));
+  if (command === "config") return config(minimal, flags.yes, dryRun);
+
+  const catalog = loadCatalog(ROOT);
   p.intro(pc.bgCyan(pc.black(" mac-setup ")));
 
-  if (minimal === undefined) {
-    const choice = await p.select({
-      message: "What is this Mac for?",
-      options: [
-        { value: false, label: "Everyday Mac", hint: `all ${appsFor(catalog, false).length} apps` },
-        { value: true, label: "Agent box", hint: `${appsFor(catalog, true).length} essentials and agent tools` },
-      ],
-    });
-    if (p.isCancel(choice)) bail("Nothing installed.");
-    minimal = choice;
-  }
+  minimal ??= await askWhatFor(
+    `all ${appsFor(catalog, false).length} apps`,
+    `${appsFor(catalog, true).length} essentials and agent tools`,
+  );
 
   const apps = appsFor(catalog, minimal);
   const installed = detectInstalled(apps);

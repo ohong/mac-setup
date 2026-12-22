@@ -91,6 +91,7 @@ var require_picocolors = __commonJS(function(exports, module) {
 });
 
 // node_modules/@clack/core/dist/index.mjs
+import { styleText } from "node:util";
 import { stdout, stdin } from "node:process";
 import f__default from "node:readline";
 
@@ -678,9 +679,33 @@ var n$1 = class extends C$1 {
     });
   }
 };
+class n extends C$1 {
+  get userInputWithCursor() {
+    if (this.state === "submit")
+      return this.userInput;
+    let t = this.userInput;
+    if (this.cursor >= t.length)
+      return `${this.userInput}█`;
+    let r = t.slice(0, this.cursor), s = t.slice(this.cursor, this.cursor + 1), e = t.slice(this.cursor + 1);
+    return `${r}${styleText("inverse", s)}${e}`;
+  }
+  get cursor() {
+    return this._cursor;
+  }
+  constructor(t) {
+    super({
+      ...t,
+      initialUserInput: t.initialUserInput ?? t.initialValue
+    }), this.on("userInput", (r) => {
+      this._setValue(r);
+    }), this.on("finalize", () => {
+      this.value || (this.value = t.defaultValue), this.value === void 0 && (this.value = "");
+    });
+  }
+}
 
 // node_modules/@clack/prompts/dist/index.mjs
-import { styleText, stripVTControlCharacters } from "node:util";
+import { styleText as styleText2, stripVTControlCharacters } from "node:util";
 import process$1 from "node:process";
 function isUnicodeSupported() {
   if (process$1.platform !== "win32")
@@ -692,33 +717,33 @@ var unicodeOr = (e, o) => unicode ? e : o, S_STEP_ACTIVE = unicodeOr("◆", "*")
   switch (e) {
     case "initial":
     case "active":
-      return styleText("cyan", S_STEP_ACTIVE);
+      return styleText2("cyan", S_STEP_ACTIVE);
     case "cancel":
-      return styleText("red", S_STEP_CANCEL);
+      return styleText2("red", S_STEP_CANCEL);
     case "error":
-      return styleText("yellow", S_STEP_ERROR);
+      return styleText2("yellow", S_STEP_ERROR);
     case "submit":
-      return styleText("green", S_STEP_SUBMIT);
+      return styleText2("green", S_STEP_SUBMIT);
     case "validating":
-      return styleText("dim", S_STEP_ACTIVE);
+      return styleText2("dim", S_STEP_ACTIVE);
   }
 }, symbolBar = (e) => {
   switch (e) {
     case "initial":
     case "active":
-      return styleText("cyan", S_BAR);
+      return styleText2("cyan", S_BAR);
     case "cancel":
-      return styleText("red", S_BAR);
+      return styleText2("red", S_BAR);
     case "error":
-      return styleText("yellow", S_BAR);
+      return styleText2("yellow", S_BAR);
     case "submit":
-      return styleText("green", S_BAR);
+      return styleText2("green", S_BAR);
   }
 };
 function formatInstructionFooter(e, o, r) {
-  let s = r ? `${styleText("cyan", S_BAR)}  ` : "", n = wrapTextWithPrefix(e, o.join(" • "), s).split(`
+  let s = r ? `${styleText2("cyan", S_BAR)}  ` : "", n = wrapTextWithPrefix(e, o.join(" • "), s).split(`
 `);
-  return r && n.push(styleText("cyan", S_BAR_END)), n;
+  return r && n.push(styleText2("cyan", S_BAR_END)), n;
 }
 var E$1 = (l, e, w, p, b, C = !1) => {
   let r = e, O = 0;
@@ -744,7 +769,7 @@ var E$1 = (l, e, w, p, b, C = !1) => {
   columnPadding: C = 0,
   rowPadding: r = 4
 }) => {
-  let i = getColumns(p) - C, m = getRows(p), M = styleText("dim", "..."), v = Math.max(m - r, 0), a = Math.max(Math.min(b, v), 5), f = 0;
+  let i = getColumns(p) - C, m = getRows(p), M = styleText2("dim", "..."), v = Math.max(m - r, 0), a = Math.max(Math.min(b, v), 5), f = 0;
   l >= a - 3 && (f = Math.max(Math.min(l - a + 3, e.length - a), 0));
   let d = a < e.length && f > 0, c = a < e.length && f + a < e.length, I = Math.min(f + a, e.length), s = [], g = 0;
   d && g++, c && g++;
@@ -778,24 +803,24 @@ var confirm = (e) => {
     output: e.output,
     initialValue: e.initialValue ?? !0,
     render() {
-      let i = e.withGuide ?? settings.withGuide, u = `${symbol(this.state)}  `, l = i ? `${styleText("gray", S_BAR)}  ` : "", f = wrapTextWithPrefix(e.output, e.message, l, u), s = `${i ? `${styleText("gray", S_BAR)}
+      let i = e.withGuide ?? settings.withGuide, u = `${symbol(this.state)}  `, l = i ? `${styleText2("gray", S_BAR)}  ` : "", f = wrapTextWithPrefix(e.output, e.message, l, u), s = `${i ? `${styleText2("gray", S_BAR)}
 ` : ""}${f}
 `, c = this.value ? a : o;
       switch (this.state) {
         case "submit": {
-          let r = i ? `${styleText("gray", S_BAR)}  ` : "";
-          return `${s}${r}${styleText("dim", c)}`;
+          let r = i ? `${styleText2("gray", S_BAR)}  ` : "";
+          return `${s}${r}${styleText2("dim", c)}`;
         }
         case "cancel": {
-          let r = i ? `${styleText("gray", S_BAR)}  ` : "";
-          return `${s}${r}${styleText(["strikethrough", "dim"], c)}${i ? `
-${styleText("gray", S_BAR)}` : ""}`;
+          let r = i ? `${styleText2("gray", S_BAR)}  ` : "";
+          return `${s}${r}${styleText2(["strikethrough", "dim"], c)}${i ? `
+${styleText2("gray", S_BAR)}` : ""}`;
         }
         default: {
-          let r = i ? `${styleText("cyan", S_BAR)}  ` : "", g = i ? styleText("cyan", S_BAR_END) : "";
-          return `${s}${r}${this.value ? `${styleText("green", S_RADIO_ACTIVE)} ${a}` : `${styleText("dim", S_RADIO_INACTIVE)} ${styleText("dim", a)}`}${e.vertical ? i ? `
-${styleText("cyan", S_BAR)}  ` : `
-` : ` ${styleText("dim", "/")} `}${this.value ? `${styleText("dim", S_RADIO_INACTIVE)} ${styleText("dim", o)}` : `${styleText("green", S_RADIO_ACTIVE)} ${o}`}
+          let r = i ? `${styleText2("cyan", S_BAR)}  ` : "", g = i ? styleText2("cyan", S_BAR_END) : "";
+          return `${s}${r}${this.value ? `${styleText2("green", S_RADIO_ACTIVE)} ${a}` : `${styleText2("dim", S_RADIO_INACTIVE)} ${styleText2("dim", a)}`}${e.vertical ? i ? `
+${styleText2("cyan", S_BAR)}  ` : `
+` : ` ${styleText2("dim", "/")} `}${this.value ? `${styleText2("dim", S_RADIO_INACTIVE)} ${styleText2("dim", o)}` : `${styleText2("green", S_RADIO_ACTIVE)} ${o}`}
 ${g}
 `;
         }
@@ -804,14 +829,14 @@ ${g}
   }).prompt();
 };
 var MULTISELECT_INSTRUCTIONS = [
-  `${styleText("dim", "↑/↓")} to navigate`,
-  `${styleText("dim", "Space:")} select`,
-  `${styleText("dim", "Enter:")} confirm`
+  `${styleText2("dim", "↑/↓")} to navigate`,
+  `${styleText2("dim", "Space:")} select`,
+  `${styleText2("dim", "Enter:")} confirm`
 ];
 var log = {
   message: (s = [], {
-    symbol: e = styleText("gray", S_BAR),
-    secondarySymbol: r = styleText("gray", S_BAR),
+    symbol: e = styleText2("gray", S_BAR),
+    secondarySymbol: r = styleText2("gray", S_BAR),
     output: m = process.stdout,
     spacing: l = 1,
     withGuide: c
@@ -832,35 +857,35 @@ var log = {
 `);
   },
   info: (s, e) => {
-    log.message(s, { ...e, symbol: styleText("blue", S_INFO) });
+    log.message(s, { ...e, symbol: styleText2("blue", S_INFO) });
   },
   success: (s, e) => {
-    log.message(s, { ...e, symbol: styleText("green", S_SUCCESS) });
+    log.message(s, { ...e, symbol: styleText2("green", S_SUCCESS) });
   },
   step: (s, e) => {
-    log.message(s, { ...e, symbol: styleText("green", S_STEP_SUBMIT) });
+    log.message(s, { ...e, symbol: styleText2("green", S_STEP_SUBMIT) });
   },
   warn: (s, e) => {
-    log.message(s, { ...e, symbol: styleText("yellow", S_WARN) });
+    log.message(s, { ...e, symbol: styleText2("yellow", S_WARN) });
   },
   warning: (s, e) => {
     log.warn(s, e);
   },
   error: (s, e) => {
-    log.message(s, { ...e, symbol: styleText("red", S_ERROR) });
+    log.message(s, { ...e, symbol: styleText2("red", S_ERROR) });
   }
 }, cancel = (o = "", t) => {
-  let i = t?.output ?? process.stdout, e = t?.withGuide ?? settings.withGuide ? `${styleText("gray", S_BAR_END)}  ` : "";
-  i.write(`${e}${styleText("red", o)}
+  let i = t?.output ?? process.stdout, e = t?.withGuide ?? settings.withGuide ? `${styleText2("gray", S_BAR_END)}  ` : "";
+  i.write(`${e}${styleText2("red", o)}
 
 `);
 }, intro = (o = "", t) => {
-  let i = t?.output ?? process.stdout, e = t?.withGuide ?? settings.withGuide ? `${styleText("gray", S_BAR_START)}  ` : "";
+  let i = t?.output ?? process.stdout, e = t?.withGuide ?? settings.withGuide ? `${styleText2("gray", S_BAR_START)}  ` : "";
   i.write(`${e}${o}
 `);
 }, outro = (o = "", t) => {
-  let i = t?.output ?? process.stdout, e = t?.withGuide ?? settings.withGuide ? `${styleText("gray", S_BAR)}
-${styleText("gray", S_BAR_END)}  ` : "";
+  let i = t?.output ?? process.stdout, e = t?.withGuide ?? settings.withGuide ? `${styleText2("gray", S_BAR)}
+${styleText2("gray", S_BAR_END)}  ` : "";
   i.write(`${e}${o}
 
 `);
@@ -871,8 +896,8 @@ var u2 = {
   block: unicodeOr("█", "#")
 };
 var SELECT_INSTRUCTIONS = [
-  `${styleText("dim", "↑/↓")} to navigate`,
-  `${styleText("dim", "Enter:")} confirm`
+  `${styleText2("dim", "↑/↓")} to navigate`,
+  `${styleText2("dim", "Enter:")} confirm`
 ], c2 = (t, o) => t.includes(`
 `) ? t.split(`
 `).map((d) => o(d)).join(`
@@ -883,15 +908,15 @@ var SELECT_INSTRUCTIONS = [
     let s = n.label ?? String(n.value);
     switch (m) {
       case "disabled":
-        return `${styleText("gray", S_RADIO_INACTIVE)} ${c2(s, (i) => styleText("gray", i))}${n.hint ? ` ${styleText("dim", `(${n.hint ?? "disabled"})`)}` : ""}`;
+        return `${styleText2("gray", S_RADIO_INACTIVE)} ${c2(s, (i) => styleText2("gray", i))}${n.hint ? ` ${styleText2("dim", `(${n.hint ?? "disabled"})`)}` : ""}`;
       case "selected":
-        return `${c2(s, (i) => styleText("dim", i))}`;
+        return `${c2(s, (i) => styleText2("dim", i))}`;
       case "active":
-        return `${styleText("green", S_RADIO_ACTIVE)} ${s}${n.hint ? ` ${styleText("dim", `(${n.hint})`)}` : ""}`;
+        return `${styleText2("green", S_RADIO_ACTIVE)} ${s}${n.hint ? ` ${styleText2("dim", `(${n.hint})`)}` : ""}`;
       case "cancelled":
-        return `${c2(s, (i) => styleText(["strikethrough", "dim"], i))}`;
+        return `${c2(s, (i) => styleText2(["strikethrough", "dim"], i))}`;
       default:
-        return `${styleText("dim", S_RADIO_INACTIVE)} ${c2(s, (i) => styleText("dim", i))}`;
+        return `${styleText2("dim", S_RADIO_INACTIVE)} ${c2(s, (i) => styleText2("dim", i))}`;
     }
   }, d = t.showInstructions ?? !0;
   return new n$1({
@@ -901,22 +926,22 @@ var SELECT_INSTRUCTIONS = [
     output: t.output,
     initialValue: t.initialValue,
     render() {
-      let n = t.withGuide ?? settings.withGuide, m = `${symbol(this.state)}  `, s = `${symbolBar(this.state)}  `, i = wrapTextWithPrefix(t.output, t.message, s, m), u = `${n ? `${styleText("gray", S_BAR)}
+      let n = t.withGuide ?? settings.withGuide, m = `${symbol(this.state)}  `, s = `${symbolBar(this.state)}  `, i = wrapTextWithPrefix(t.output, t.message, s, m), u = `${n ? `${styleText2("gray", S_BAR)}
 ` : ""}${i}
 `;
       switch (this.state) {
         case "submit": {
-          let r = n ? `${styleText("gray", S_BAR)}  ` : "", a = wrapTextWithPrefix(t.output, o(this.options[this.cursor], "selected"), r);
+          let r = n ? `${styleText2("gray", S_BAR)}  ` : "", a = wrapTextWithPrefix(t.output, o(this.options[this.cursor], "selected"), r);
           return `${u}${a}`;
         }
         case "cancel": {
-          let r = n ? `${styleText("gray", S_BAR)}  ` : "", a = wrapTextWithPrefix(t.output, o(this.options[this.cursor], "cancelled"), r);
+          let r = n ? `${styleText2("gray", S_BAR)}  ` : "", a = wrapTextWithPrefix(t.output, o(this.options[this.cursor], "cancelled"), r);
           return `${u}${a}${n ? `
-${styleText("gray", S_BAR)}` : ""}`;
+${styleText2("gray", S_BAR)}` : ""}`;
         }
         default: {
-          let r = n ? `${styleText("cyan", S_BAR)}  ` : "", a = u.split(`
-`).length, p = d ? formatInstructionFooter(t.output, SELECT_INSTRUCTIONS, n) : n ? [styleText("cyan", S_BAR_END)] : [], f = p.join(`
+          let r = n ? `${styleText2("cyan", S_BAR)}  ` : "", a = u.split(`
+`).length, p = d ? formatInstructionFooter(t.output, SELECT_INSTRUCTIONS, n) : n ? [styleText2("cyan", S_BAR_END)] : [], f = p.join(`
 `), b = p.length + 1;
           return `${u}${r}${limitOptions({
             output: t.output,
@@ -935,7 +960,51 @@ ${f}
     }
   }).prompt();
 };
-var i = `${styleText("gray", S_BAR)}  `;
+var i = `${styleText2("gray", S_BAR)}  `;
+var text = (t) => new n({
+  validate: t.validate,
+  placeholder: t.placeholder,
+  defaultValue: t.defaultValue,
+  initialValue: t.initialValue,
+  output: t.output,
+  signal: t.signal,
+  input: t.input,
+  render() {
+    let r = t?.withGuide ?? settings.withGuide, l = `${`${r ? `${styleText2("gray", S_BAR)}
+` : ""}${symbol(this.state)}  `}${t.message}
+`, d = t.placeholder && t.placeholder.length > 0 ? styleText2("inverse", t.placeholder[0]) + styleText2("dim", t.placeholder.slice(1)) : styleText2(["inverse", "hidden"], "_"), o = this.userInput ? this.userInputWithCursor : d, s = this.value ?? "";
+    switch (this.state) {
+      case "validating": {
+        let n = r ? `${styleText2("cyan", S_BAR)}  ` : "", i = r ? styleText2("cyan", S_BAR_END) : "", c = styleText2("dim", o), $ = styleText2("dim", "Validating...");
+        return `${l}${n}${c}
+${i}  ${$}
+`;
+      }
+      case "error": {
+        let n = this.error ? `  ${styleText2("yellow", this.error)}` : "", i = r ? `${styleText2("yellow", S_BAR)}  ` : "", c = r ? styleText2("yellow", S_BAR_END) : "";
+        return `${l.trim()}
+${i}${o}
+${c}${n}
+`;
+      }
+      case "submit": {
+        let n = s ? `${r ? "  " : ""}${styleText2("dim", s)}` : "", i = r ? styleText2("gray", S_BAR) : "";
+        return `${l}${i}${n}`;
+      }
+      case "cancel": {
+        let n = s ? `  ${styleText2(["strikethrough", "dim"], s)}` : "", i = r ? styleText2("gray", S_BAR) : "";
+        return `${l}${i}${n}${s.trim() ? `
+${i}` : ""}`;
+      }
+      default: {
+        let n = r ? `${styleText2("cyan", S_BAR)}  ` : "", i = r ? styleText2("cyan", S_BAR_END) : "";
+        return `${l}${n}${o}
+${i}
+`;
+      }
+    }
+  }
+}).prompt();
 
 // src/cli.ts
 import { spawnSync as spawnSync2 } from "node:child_process";
@@ -1119,12 +1188,57 @@ function pickApps(options) {
 }
 
 // src/cli.ts
-var BREW = "/opt/homebrew/bin/brew", HOMEBREW_INSTALL = "https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh";
+var BREW = "/opt/homebrew/bin/brew", HOMEBREW_INSTALL = "https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh", ROOT = join2(dirname(fileURLToPath(import.meta.url)), ".."), DOTFILES = "ohong/dotfiles", HELP = `Set up a new Mac.
+
+Usage:
+  npx ohong/mac-setup          pick apps and install them
+  npx ohong/mac-setup config   bring over macOS settings, command-line tools and dotfiles
+
+Options:
+  --full       set up an everyday Mac, without asking what the Mac is for
+  --minimal    set up an agent box
+  -y, --yes    ask nothing (needs --full or --minimal)
+  --dry-run    show what would happen, and change nothing`;
 function bail(message) {
   cancel(message), process.exit(130);
 }
+async function askWhatFor(everyday, agent) {
+  let choice = await select({
+    message: "What is this Mac for?",
+    options: [
+      { value: !1, label: "Everyday Mac", hint: everyday },
+      { value: !0, label: "Agent box", hint: agent }
+    ]
+  });
+  if (isCancel(choice))
+    bail("Nothing changed.");
+  return choice;
+}
+async function config(minimal, yes, dryRun) {
+  intro(pc.bgCyan(pc.black(" mac-setup config "))), log.info("Brings over macOS settings, command-line tools and dotfiles. Installs Nix if it's missing."), minimal ??= await askWhatFor("settings and all command-line tools", "fewer tools, SSH on, never sleeps");
+  let current = spawnSync2("scutil", ["--get", "LocalHostName"], { encoding: "utf8" }).stdout?.trim() || "mac", name = current, withDotfiles = !0;
+  if (!yes) {
+    let answer = await text({
+      message: "What should this Mac be called on your network?",
+      initialValue: current,
+      validate: (value) => /^[A-Za-z0-9-]+$/.test(value ?? "") ? void 0 : "Use letters, numbers and dashes."
+    });
+    if (isCancel(answer))
+      bail("Nothing changed.");
+    name = answer;
+    let link = await confirm({ message: `Link dotfiles from ${DOTFILES}? It's private, so you'll sign in to GitHub.` });
+    if (isCancel(link))
+      bail("Nothing changed.");
+    withDotfiles = link;
+  }
+  let args = [minimal ? "agent" : "everyday", name, withDotfiles ? DOTFILES : ""];
+  if (dryRun)
+    return outro(`Dry run: nothing changed. This would set up "${name}" as ${minimal ? "an agent box" : "an everyday Mac"}, ${withDotfiles ? "with" : "without"} dotfiles.`);
+  outro("Starting. You'll be asked for your password."), process.exitCode = spawnSync2("/bin/bash", [join2(ROOT, "config.sh"), ...args], { stdio: "inherit" }).status ?? 1;
+}
 async function main() {
-  let { values: flags } = parseArgs({
+  let { values: flags, positionals } = parseArgs({
+    allowPositionals: !0,
     options: {
       minimal: { type: "boolean", default: !1 },
       full: { type: "boolean", default: !1 },
@@ -1134,35 +1248,22 @@ async function main() {
     }
   });
   if (flags.help) {
-    console.log(`Pick Mac apps and install them with Homebrew.
-
-Usage: npx ohong/mac-setup [options]
-
-  --minimal   essentials and agent tools
-  --full      everything
-  -y, --yes   install without asking (needs --minimal or --full)
-  --dry-run   show what would be installed`);
+    console.log(HELP);
     return;
   }
+  let command = positionals[0] ?? "apps";
+  if (positionals.length > 1 || !["apps", "config"].includes(command))
+    throw Error(`Unknown command: ${positionals.join(" ")}. Try --help.`);
   let dryRun = flags["dry-run"];
   if (!dryRun && (process.platform !== "darwin" || process.arch !== "arm64"))
-    throw Error("This installs apps on Apple silicon Macs only.");
+    throw Error("mac-setup works on Apple silicon Macs only.");
   let minimal = flags.full ? !1 : flags.minimal ? !0 : void 0;
   if (flags.yes ? minimal === void 0 : !isTTY || !process.stdin.isTTY)
     throw Error("Without a terminal to ask in, pass --yes with --minimal or --full.");
-  let catalog = loadCatalog(join2(dirname(fileURLToPath(import.meta.url)), ".."));
-  if (intro(pc.bgCyan(pc.black(" mac-setup "))), minimal === void 0) {
-    let choice = await select({
-      message: "What is this Mac for?",
-      options: [
-        { value: !1, label: "Everyday Mac", hint: `all ${appsFor(catalog, !1).length} apps` },
-        { value: !0, label: "Agent box", hint: `${appsFor(catalog, !0).length} essentials and agent tools` }
-      ]
-    });
-    if (isCancel(choice))
-      bail("Nothing installed.");
-    minimal = choice;
-  }
+  if (command === "config")
+    return config(minimal, flags.yes, dryRun);
+  let catalog = loadCatalog(ROOT);
+  intro(pc.bgCyan(pc.black(" mac-setup "))), minimal ??= await askWhatFor(`all ${appsFor(catalog, !1).length} apps`, `${appsFor(catalog, !0).length} essentials and agent tools`);
   let apps = appsFor(catalog, minimal), installed = detectInstalled(apps), chosen = apps.map((app) => app.id);
   if (!flags.yes) {
     let picked = await pickApps({

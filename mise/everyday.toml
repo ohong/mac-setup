@@ -1,0 +1,19 @@
+# More tools for an everyday Mac, on top of config.toml.
+
+[tools]
+"npm:@aredotna/cli" = "latest"
+"npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:@google/gemini-cli" = "latest"
+"npm:@inkeep/agents-cli" = "latest"
+"npm:@steipete/bird" = "latest"
+"npm:@upstash/context7-mcp" = "latest"
+"npm:clawdhub" = "latest"
+"npm:clayzo" = "latest"
+"npm:cloudflared" = "latest"
+"npm:fieldtheory" = "latest"
+"npm:neonctl" = "latest"
+"npm:openclaw" = "latest"
+"npm:react-doctor" = "latest"
+"npm:resend-cli" = "latest"
+
+"pypi:modal" = "latest"

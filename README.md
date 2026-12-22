@@ -1,50 +1,86 @@
 # mac-setup
 
-Set up the apps on a new Mac with one command. You get a checklist of the apps
-I use, grouped by category, with a line on what each one does. Uncheck what you
-don't want, press enter, and it installs the rest.
+Set up a new Mac the way I like it, with two commands. The first installs apps.
+The second brings over macOS settings, command-line tools and dotfiles.
 
 ```sh
-npx ohong/mac-setup
+npx ohong/mac-setup          # 1. apps
+npx ohong/mac-setup config   # 2. settings, tools and dotfiles
 ```
+
+Both ask a couple of questions first, and you can run either one again at any
+time. You need a Mac with Apple silicon (M1 or later).
 
 ## On a brand-new Mac
 
-`npx` comes with Node.js, which a new Mac doesn't have. Run this instead. It
-installs [Homebrew](https://brew.sh) and Node first, then opens the same
-checklist:
+`npx` comes with Node.js, which a new Mac doesn't have. Run this first. It
+installs [Homebrew](https://brew.sh) and Node, then opens the app checklist:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ohong/mac-setup/main/install.sh | bash
 ```
 
-## What happens when you run it
+Then open a new terminal window for the second command. [MANUAL.md](MANUAL.md)
+lists the few things only you can do, like signing in to apps.
 
-1. It asks what the Mac is for. **Everyday Mac** offers all 43 apps.
-   **Agent box** offers 22: the essentials for a Mac that mostly runs coding
-   agents.
-2. It shows the checklist, with everything selected. Apps you already have are
-   marked.
-3. It installs your picks with Homebrew, or from the App Store for the few apps
-   that only live there. Homebrew may ask for your password.
+## 1. Apps
 
-It only installs apps. It doesn't remove anything, change your macOS settings,
-or touch apps you already have. If something fails, run it again and it picks up
-what's missing.
+You get a checklist of the apps I use, grouped by category, with a line on what
+each one does. Everything starts selected. Uncheck what you don't want, press
+enter, and it installs the rest with Homebrew or the App Store.
 
-You need a Mac with Apple silicon (M1 or later). For App Store apps, sign in to
-the App Store first. Paid apps need to be bought already.
+It only installs apps. It doesn't remove anything or touch apps you already
+have. For App Store apps, sign in to the App Store first. Paid apps need to be
+bought already.
+
+## 2. Settings, tools and dotfiles
+
+This uses [nix-darwin](https://github.com/nix-darwin/nix-darwin), which reads the
+files in [`nix/`](nix) and makes the Mac match them. It installs Nix if it's
+missing, then sets up:
+
+- **macOS:** the Dock, Finder, keyboard, trackpad, hot corners, screenshots,
+  keyboard shortcuts, the firewall, and Touch ID for `sudo`.
+- **App settings:** CleanShot X, Stats, CodexBar and Activity Monitor.
+- **Command-line tools** and fonts, plus Node, Python, Bun, Go and similar through
+  [mise](https://mise.jdx.dev).
+- **Dotfiles:** shell, Git, editor and agent configs, from a separate private
+  repo. You can skip this.
+
+It changes settings you already have. Files it needs to replace are kept next to
+the originals with an ending like `.before-nix-darwin` or `.bak`. To undo the last
+run's system changes, use `sudo darwin-rebuild --rollback`. That doesn't put
+back macOS preferences or remove Homebrew tools.
+
+## Everyday Mac or agent box?
+
+Both commands ask what the Mac is for:
+
+| | Everyday Mac | Agent box |
+|---|---|---|
+| For | Your main computer | A Mac that stays on and runs coding agents |
+| Apps | All 43 | 22 essentials |
+| Command-line tools | All of them | The basics |
+| Always on, with SSH | No | Yes |
+
+## Set up a Mac from another one
+
+Turn on Remote Login on the new Mac, connect, and run the same commands there:
+
+```sh
+ssh -t you@new-mac
+```
 
 ## Options
 
 | Option | What it does |
 |---|---|
-| `--full` | Start from all 43 apps, without asking what the Mac is for |
-| `--minimal` | Start from the 22 agent box apps |
-| `--yes` | Install without asking anything. Needs `--full` or `--minimal` |
-| `--dry-run` | Show what would be installed, and install nothing |
+| `--full` | Set up an everyday Mac, without asking what it's for |
+| `--minimal` | Set up an agent box |
+| `--yes` | Ask nothing. Needs `--full` or `--minimal` |
+| `--dry-run` | Show what would happen, and change nothing |
 
-For example: `npx ohong/mac-setup --minimal --dry-run`
+For example: `npx ohong/mac-setup config --minimal --dry-run`
 
 ## The apps
 
@@ -133,7 +169,19 @@ For example: `npx ohong/mac-setup --minimal --dry-run`
 
 ## Make it yours
 
-Fork the repo and edit [`catalog.json`](catalog.json). Each app is one line:
+Fork the repo, then change these files:
+
+| File | What's in it |
+|---|---|
+| [`catalog.json`](catalog.json) | The apps |
+| [`nix/modules/macos.nix`](nix/modules/macos.nix) | macOS settings |
+| [`nix/modules/apps.nix`](nix/modules/apps.nix) | Settings for individual apps |
+| [`nix/modules/common.nix`](nix/modules/common.nix) | Command-line tools and fonts for every Mac |
+| [`nix/modules/homebrew.nix`](nix/modules/homebrew.nix) | Tools that come from Homebrew |
+| [`nix/modules/everyday.nix`](nix/modules/everyday.nix), [`agent.nix`](nix/modules/agent.nix) | What only one kind of Mac gets |
+| [`mise/`](mise) | Node, Python and other fast-moving tools |
+
+Each app in `catalog.json` is one line:
 
 ```json
 {"id": "zed", "name": "Zed", "desc": "Fast code editor", "category": "Development", "cask": "zed", "app": "Zed", "minimal": true}
@@ -145,8 +193,12 @@ Fork the repo and edit [`catalog.json`](catalog.json). Each app is one line:
   have it.
 - `minimal` adds it to the agent box list.
 
-Then run `npx <your-github-name>/mac-setup`. Update the address in `install.sh`
-too if you want the brand-new Mac command to use your fork.
+Then replace `ohong` with your GitHub name in `install.sh`, `config.sh` and
+`src/cli.ts`. Your dotfiles repo needs an `install.sh` that puts its files in
+place.
+
+After you change a file in `nix/` or `mise/` on a Mac that's already set up, run
+the `config` command again. Never put passwords, keys or tokens in this repo.
 
 To change the code in `src/`, use [Bun](https://bun.sh): `bun install`, then
 `bun test` and `bun run build`. Commit `dist/cli.js`, because that built file is

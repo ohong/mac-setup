@@ -1,0 +1,53 @@
+# Runs both commands for real on a throwaway Mac.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun test
+      - name: dist/cli.js is up to date
+        run: bun run build && git diff --exit-code dist/cli.js
+
+  apps:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: node dist/cli.js --minimal --yes
+
+  config:
+    runs-on: macos-15
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        setup: [agent, everyday]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the checkout where config.sh expects it
+        run: mkdir -p ~/dev && cp -R "$GITHUB_WORKSPACE" ~/dev/mac-setup
+      - run: ./config.sh ${{ matrix.setup }} test-mac ""
+      - name: The settings and tools are in place
+        run: |
+          set -x
+          test "$(defaults read com.apple.dock orientation)" = left
+          test "$(defaults read NSGlobalDomain InitialKeyRepeat)" = 15
+          test "$(scutil --get LocalHostName)" = test-mac
+          test -L ~/.config/mise/config.toml
+          export PATH="$HOME/.local/share/mise/shims:/run/current-system/sw/bin:$PATH"
+          mise ls --missing
+          rg --version && codex --version
+      - name: Running it again works
+        run: ./config.sh ${{ matrix.setup }} test-mac ""

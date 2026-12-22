@@ -13,8 +13,10 @@ jobs:
   checks:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun test
       - name: dist/cli.js is up to date
@@ -24,7 +26,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: node dist/cli.js --minimal --yes
 
   config:
@@ -35,7 +37,7 @@ jobs:
       matrix:
         setup: [agent, everyday]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Put the checkout where config.sh expects it
         run: mkdir -p ~/dev && cp -R "$GITHUB_WORKSPACE" ~/dev/mac-setup
       - run: ./config.sh ${{ matrix.setup }} test-mac ""

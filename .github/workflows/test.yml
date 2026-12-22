@@ -50,6 +50,11 @@ jobs:
           test -L ~/.config/mise/config.toml
           export PATH="$HOME/.local/share/mise/shims:/run/current-system/sw/bin:$PATH"
           mise ls --missing
-          rg --version && codex --version
+          test -z "$(mise ls --missing)"
+          rg --version
+          codex --version
+          uv --version
+          pnpm --version
+          hf version
       - name: Running it again works
         run: ./config.sh ${{ matrix.setup }} test-mac ""

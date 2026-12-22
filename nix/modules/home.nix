@@ -36,7 +36,7 @@
 
           # A download that fails should not undo the rest of the setup.
           installTools = lib.hm.dag.entryAfter [ "linkDotfiles" ] ''
-            PATH="${pkgs.git}/bin:$PATH" run ${pkgs.mise}/bin/mise install --yes \
+            PATH="${pkgs.git}/bin:${pkgs.uv}/bin:$PATH" run ${pkgs.mise}/bin/mise install --yes \
               || echo "Some tools did not install. Run 'mise install' to retry."
           '';
         };

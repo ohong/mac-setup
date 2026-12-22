@@ -48,9 +48,11 @@
     ncdu
     neovim
     opencc
+    pnpm
     ripgrep
     supabase-cli
     tmux
+    uv
     yt-dlp
     zoxide
     zsh-autosuggestions

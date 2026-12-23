@@ -1,0 +1,24 @@
+# Language runtimes and fast-moving command-line tools, on every Mac.
+# ~/.config/mise/config.toml links here, so `mise use -g <tool>` edits this file.
+# Tools with their own self-updating installers (claude, amp, droid) are not here.
+# Nor are uv and pnpm, which mise fails to verify. They come from Nix.
+
+[tools]
+node = "lts"
+python = "3.13"
+bun = "latest"
+go = "latest"
+deno = "latest"
+
+"npm:@openai/codex" = "latest"
+"npm:@opencode/cli" = "latest"
+"npm:agent-browser" = { version = "latest", allow_builds = ["agent-browser"] }
+"npm:ccusage" = "latest"
+"npm:firecrawl-cli" = "latest"
+"npm:portless" = "latest"
+"npm:vercel" = "latest"
+
+"pypi:huggingface-hub" = "latest"
+
+[settings]
+npm.package_manager = "bun"

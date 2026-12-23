@@ -2,11 +2,12 @@
   "name": "mac-setup",
   "version": "1.0.0",
   "private": true,
-  "description": "Pick Mac apps from a checklist and install them with one command",
+  "description": "Set up a new Mac: apps, macOS settings, command-line tools and dotfiles",
   "type": "module",
   "bin": "dist/cli.js",
   "files": [
     "catalog.json",
+    "config.sh",
     "dist"
   ],
   "scripts": {

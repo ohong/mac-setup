@@ -46,6 +46,11 @@ jobs:
           set -x
           test "$(defaults read com.apple.dock orientation)" = left
           test "$(defaults read NSGlobalDomain InitialKeyRepeat)" = 15
+          test "$(defaults read NSGlobalDomain AppleLocale)" = en_GB@rg=uszzzz
+          test "$(defaults read com.superlogical.rex Workspace.darkThemeID)" = merino-dark
+          defaults read com.openai.codex NSUserKeyEquivalents | grep '@s'
+          defaults -currentHost read NSGlobalDomain com.apple.keyboard.modifiermapping.1046-291-0
+          ~/.local/bin/claude --version
           test "$(scutil --get LocalHostName)" = test-mac
           test -L ~/.config/mise/config.toml
           export PATH="$HOME/.local/share/mise/shims:/run/current-system/sw/bin:$PATH"

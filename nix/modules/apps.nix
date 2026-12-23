@@ -28,11 +28,42 @@
       providerToggles = { claude = true; codex = true; gemini = true; antigravity = false; };
     };
 
+    # Cmd-S shows or hides the sidebar, as it does in T3 Code.
+    "com.anthropic.claudefordesktop".NSUserKeyEquivalents = {
+      "Show Sidebar" = "@s";
+      "Hide Sidebar" = "@s";
+    };
+    "com.openai.codex".NSUserKeyEquivalents = {
+      "Toggle Sidebar" = "@s";
+      "Toggle sidebar" = "@s";
+    };
+
+    # The rest of Rex's settings are in its init.lua, in the dotfiles repo.
+    "com.superlogical.rex" = {
+      "Workspace.lightThemeID" = "porcelain-morning";
+      "Workspace.darkThemeID" = "merino-dark";
+      "Workspace.interfaceStyle" = "blendTheme";
+      "Workspace.activityGrouping" = "priority";
+      "Workspace.inactivePaneFadeMode" = "both";
+      "Workspace.sidebarShowsActivity" = false;
+    };
+
+    "io.tailscale.ipn.macsys".HideDockIcon = true;
+
     "pl.maketheweb.cleanshotx" = {
       afterScreenshotActions = [ 0 1 ];
       autoClosePopup = true;
       captureWithoutDesktopIcons = true;
+      captureWindowShadow = true;
+      transparentWindowBackground = true;
+      windowBackgroundPadding = 0;
       deletePopupAfterDragging = true;
+      popupSize = 2;
+      popupAskForDestinationWhenSaving = false;
+      confirmVideoDelete = false;
+      snapInAnnotateCrop = true;
+      playSounds = true;
+      screenshotSound = 3;
       screenshotFormat = "jpg";
       exportPath = "/Users/${user}/Documents/Screenshots";
       analyticsAllowed = false;

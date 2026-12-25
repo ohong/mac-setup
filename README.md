@@ -201,7 +201,7 @@ After you change a file in `nix/` or `mise/` on a Mac that's already set up, run
 the `config` command again. Never put passwords, keys or tokens in this repo.
 
 To change the code in `src/`, use [Bun](https://bun.sh): `bun install`, then
-`bun test` and `bun run build`. Commit `dist/cli.js`, because that built file is
+`bun run build` and `bun run ci`. Commit `dist/cli.js`, because that built file is
 what `npx` runs.
 
 ## Credits

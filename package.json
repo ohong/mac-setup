@@ -11,6 +11,7 @@
     "dist"
   ],
   "scripts": {
+    "ci": "bun test && bun run build && git diff --exit-code dist/cli.js",
     "build": "bun build src/cli.ts --target=node --minify-syntax --banner '#!/usr/bin/env node' --outfile dist/cli.js && chmod +x dist/cli.js",
     "test": "bun test"
   },

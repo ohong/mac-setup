@@ -21,6 +21,27 @@
       {
         home.stateVersion = "26.05";
 
+        # On my wired PC keyboard, swap Cmd and Option so they sit where a Mac has
+        # them. The key names the keyboard by vendor and product, so no other
+        # keyboard is affected.
+        targets.darwin.currentHostDefaults.NSGlobalDomain."com.apple.keyboard.modifiermapping.1046-291-0" =
+          let
+            leftOption = 30064771298;
+            leftCommand = 30064771299;
+            rightOption = 30064771302;
+            rightCommand = 30064771303;
+            swap = from: to: {
+              HIDKeyboardModifierMappingSrc = from;
+              HIDKeyboardModifierMappingDst = to;
+            };
+          in
+          [
+            (swap leftOption leftCommand)
+            (swap leftCommand leftOption)
+            (swap rightOption rightCommand)
+            (swap rightCommand rightOption)
+          ];
+
         # A link to the checkout, so `mise use -g <tool>` edits the repo.
         xdg.configFile."mise/config.toml".source =
           config.lib.file.mkOutOfStoreSymlink "${dev}/mac-setup/mise/config.toml";

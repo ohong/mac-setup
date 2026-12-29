@@ -9,6 +9,8 @@ setup="$1" name="$2" dotfiles="$3"
 [[ "$name" =~ ^[A-Za-z0-9-]+$ ]] || { echo "A computer name can only use letters, numbers and dashes." >&2; exit 1; }
 dev="$HOME/dev"
 repo="$dev/mac-setup"
+# Agent skills to link for Claude Code and Codex. Set up along with the dotfiles.
+skill_repos=(ohong/skills ohong/ostack)
 export PATH="/opt/homebrew/bin:$PATH"
 
 say() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
@@ -22,19 +24,28 @@ if ! command -v brew >/dev/null; then
   /bin/bash -c "$installer"
 fi
 
+# Bring a checkout up to date, but never touch local changes that are in the way.
+update() {
+  git -C "$1" pull --ff-only || echo "Could not update $1. Using it as it is."
+}
+
 say "Getting mac-setup"
 if [ -d "$repo/.git" ]; then
-  git -C "$repo" pull --ff-only || echo "Could not update $repo. Using it as it is."
+  update "$repo"
 else
   git clone https://github.com/ohong/mac-setup "$repo"
 fi
 
-if [ -n "$dotfiles" ] && [ ! -d "$dev/dotfiles" ]; then
+if [ -n "$dotfiles" ]; then
   say "Getting your dotfiles from $dotfiles"
   command -v gh >/dev/null || brew install gh
   gh auth status --hostname github.com >/dev/null 2>&1 ||
     gh auth login --hostname github.com --git-protocol https --web
-  gh repo clone "$dotfiles" "$dev/dotfiles"
+  if [ -d "$dev/dotfiles" ]; then
+    update "$dev/dotfiles"
+  else
+    gh repo clone "$dotfiles" "$dev/dotfiles"
+  fi
 fi
 
 nix_profile=/nix/var/nix/profiles/default
@@ -62,6 +73,30 @@ done
 say "Applying the $setup setup. The first run takes a while."
 rebuild="$(nix build --no-link --print-out-paths "path:$repo/nix#darwin-rebuild")"
 sudo env NIX_CONFIG="$NIX_CONFIG" "$rebuild/bin/darwin-rebuild" switch --flake "path:$repo/nix#$setup"
+
+# From here on, a failed download should not hide that the setup worked.
+if ! command -v claude >/dev/null && [ ! -x "$HOME/.local/bin/claude" ]; then
+  say "Installing Claude Code"
+  curl -fsSL https://claude.ai/install.sh | bash || echo "Claude Code did not install."
+fi
+
+if [ -n "$dotfiles" ]; then
+  say "Linking agent skills"
+  for skills in "${skill_repos[@]}"; do
+    checkout="$dev/${skills#*/}"
+    if [ -d "$checkout" ]; then
+      update "$checkout"
+    else
+      gh repo clone "$skills" "$checkout" || continue
+    fi
+    for agent in agents claude; do
+      /usr/bin/python3 "$checkout/scripts/link-skills.py" --agents "$agent" >/dev/null ||
+        echo "Some skills from $skills were not linked for $agent."
+    done
+  done
+  [[ "$(gh extension list)" == *gh-stack* ]] || gh extension install github/gh-stack ||
+    echo "The gh-stack extension did not install."
+fi
 
 say "Done. Log out and back in for every setting to take effect."
 echo "What only you can do, like signing in to apps: https://github.com/ohong/mac-setup/blob/main/MANUAL.md"

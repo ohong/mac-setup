@@ -20,7 +20,10 @@ you.
 - [ ] Sign in to Raycast and turn on Cloud Sync. It brings your Raycast settings
       and extensions.
 - [ ] In Raycast, check that Caps Lock is still your Hyper Key.
-- [ ] Sign in to your other apps.
+- [ ] Sign in to your other apps, and enter licence keys for CleanShot X, DaisyDisk
+      and Screen Studio.
+- [ ] Turn on "Open at login" in Raycast, Hammerspoon, CleanShot X, Stats and
+      CodexBar.
 - [ ] Choose your default browser in System Settings → Desktop & Dock.
 
 ## Permissions
@@ -33,5 +36,5 @@ System Settings → Privacy & Security:
 
 ## Agent tools with their own installers
 
-These update themselves, so install them from their own sites: Claude Code,
-Cursor CLI, Droid and Amp.
+These update themselves, so install them from their own sites: Cursor CLI, Droid
+and Amp. The `config` command installs Claude Code for you.

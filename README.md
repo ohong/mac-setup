@@ -41,11 +41,13 @@ missing, then sets up:
 
 - **macOS:** the Dock, Finder, keyboard, trackpad, hot corners, screenshots,
   keyboard shortcuts, the firewall, and Touch ID for `sudo`.
-- **App settings:** CleanShot X, Stats, CodexBar and Activity Monitor.
+- **App settings:** CleanShot X, Stats, CodexBar, Rex, Tailscale and Activity Monitor,
+  plus a shortcut for the Claude and ChatGPT sidebars.
 - **Command-line tools** and fonts, plus Node, Python, Bun, Go and similar through
   [mise](https://mise.jdx.dev).
 - **Dotfiles:** shell, Git, editor and agent configs, from a separate private
-  repo. You can skip this.
+  repo, plus my agent skills. You can skip this.
+- **Claude Code**, if you don't have it.
 
 It changes settings you already have. Files it needs to replace are kept next to
 the originals with an ending like `.before-nix-darwin` or `.bak`. To undo the last
@@ -194,7 +196,7 @@ Each app in `catalog.json` is one line:
 - `minimal` adds it to the agent box list.
 
 Then replace `ohong` with your GitHub name in `install.sh`, `config.sh` and
-`src/cli.ts`. Your dotfiles repo needs an `install.sh` that puts its files in
+`src/cli.ts`. `config.sh` also lists the skill repos to link. Your dotfiles repo needs an `install.sh` that puts its files in
 place.
 
 After you change a file in `nix/` or `mise/` on a Mac that's already set up, run

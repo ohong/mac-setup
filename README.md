@@ -48,6 +48,8 @@ missing, then sets up:
 - **Dotfiles:** shell, Git, editor and agent configs, from a separate private
   repo, plus my agent skills. You can skip this.
 - **Claude Code**, if you don't have it.
+- **[Executor](https://executor.sh)** for Claude Code and Codex. One Mac, `mini`, runs
+  it and holds the accounts you connect. Agents on the others reach it over SSH.
 
 It changes settings you already have. Files it needs to replace are kept next to
 the originals with an ending like `.before-nix-darwin` or `.bak`. To undo the last
@@ -182,6 +184,7 @@ Fork the repo, then change these files:
 | [`nix/modules/homebrew.nix`](nix/modules/homebrew.nix) | Tools that come from Homebrew |
 | [`nix/modules/everyday.nix`](nix/modules/everyday.nix), [`agent.nix`](nix/modules/agent.nix) | What only one kind of Mac gets |
 | [`mise/`](mise) | Node, Python and other fast-moving tools |
+| [`executor.sh`](executor.sh) | Which Mac runs Executor (`hub`) |
 
 Each app in `catalog.json` is one line:
 

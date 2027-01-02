@@ -98,5 +98,8 @@ if [ -n "$dotfiles" ]; then
     echo "The gh-stack extension did not install."
 fi
 
+say "Connecting agents to Executor"
+"$repo/executor.sh" || echo "Executor is not connected. Run $repo/executor.sh to retry."
+
 say "Done. Log out and back in for every setting to take effect."
 echo "What only you can do, like signing in to apps: https://github.com/ohong/mac-setup/blob/main/MANUAL.md"

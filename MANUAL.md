@@ -26,6 +26,21 @@ you.
       CodexBar.
 - [ ] Choose your default browser in System Settings → Desktop & Dock.
 
+## Executor
+
+- [ ] On every Mac except the hub, let agents reach it without 1Password. Create a
+      key file with `ssh-keygen -t ed25519` and an empty passphrase, run
+      `ssh-copy-id mini`, then run `~/dev/mac-setup/executor.sh`. If your username
+      on the hub is different, set `User` for `mini` in `~/.ssh/config` first.
+- [ ] On an agent box that is the hub, turn on automatic login. Executor starts
+      when you log in.
+- [ ] Connect accounts from any Mac. Run this, open the link it prints within
+      five minutes, then choose Apps → Add app:
+
+      ```sh
+      ssh -t -L 4312:127.0.0.1:4312 mini 'PATH=~/.local/share/mise/shims:/opt/homebrew/bin:$PATH ~/.bun/bin/executor service pair; read'
+      ```
+
 ## Permissions
 
 System Settings → Privacy & Security:
